@@ -141,7 +141,7 @@ AI 会自动应用：
 - 代码编辑器使用 JetBrains Mono
 - 预览区白色卡片 + 阴影
 
-![浅色主题 - Mermaid 编辑器](static/images/case2.png)
+![浅色主题 - Mermaid 编辑器](static/images/case​2.png)
 
 **浅色模式**
 - Apple 系统蓝强调色（#007aff）
