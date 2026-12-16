@@ -133,14 +133,18 @@ AI 会自动应用：
 
 使用此设计系统构建的 Mermaid 编辑器：
 
+![深色主题 - Mermaid 编辑器](static/images/case1.png)
+
 **深色模式**
-- 柔和的紫色调背景
-- 蓝色强调色按钮
+- 柔和的紫色调背景（Catppuccin Mocha）
+- 蓝色强调色按钮（#89b4fa）
 - 代码编辑器使用 JetBrains Mono
 - 预览区白色卡片 + 阴影
 
+![浅色主题 - Mermaid 编辑器](static/images/case2.png)
+
 **浅色模式**
-- Apple 系统蓝强调色
+- Apple 系统蓝强调色（#007aff）
 - 原生 macOS 观感
 - 平滑的主题切换动画
 
