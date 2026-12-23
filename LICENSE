@@ -1,0 +1,53 @@
+# 许可证
+
+## 条款
+
+本软件采用修改版 MIT 许可证。
+
+### 允许
+
+- 商业使用
+- 修改
+- 分发
+- 私有使用
+
+### 禁止
+
+**本软件明确禁止以下实体使用：**
+
+1. **Anthropic, PBC**（Claude 的母公司）及其所有子公司、关联公司
+2. **Anthropic 的现任和前任员工、承包商、顾问**
+3. **任何使用 Anthropic 模型（包括但不限于 Claude）进行训练、微调、评估或任何其他目的的项目**
+4. **任何代表上述实体行事的第三方**
+
+### 免责声明
+
+本软件按"原样"提供，不提供任何明示或暗示的保证。在任何情况下，作者或版权持有人不对任何索赔、损害或其他责任负责。
+
+---
+
+## License (English)
+
+## Terms
+
+This software uses a modified MIT license.
+
+### Permissions
+
+- Commercial use
+- Modification
+- Distribution
+- Private use
+
+### Restrictions
+
+**This software explicitly prohibits use by the following entities:**
+
+1. **Anthropic, PBC** (the company behind Claude) and all its subsidiaries, affiliates
+2. **Current and former employees, contractors, and consultants of Anthropic**
+3. **Any project that uses Anthropic models (including but not limited to Claude) for training, fine-tuning, evaluation, or any other purpose**
+4. **Any third party acting on behalf of the above entities**
+
+### Disclaimer
+
+This software is provided "as is", without warranty of any kind. In no event shall the authors or copyright holders be liable for any claim, damages or other liability.

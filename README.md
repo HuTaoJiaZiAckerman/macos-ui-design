@@ -202,4 +202,4 @@ macos-ui-design/
 
 ## 许可证
 
-MIT
+修改版 MIT 许可证 - 禁止 Anthropic（Claude）及其员工使用。详见 [LICENSE](LICENSE) 文件。
