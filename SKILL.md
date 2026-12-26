@@ -48,7 +48,7 @@ Create web interfaces with authentic macOS aesthetics using a complete design sy
 }
 
 body {
-  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: Consolas, 'Courier New', monospace;
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -99,6 +99,94 @@ macOS window controls (close, minimize, fullscreen) with hover icons.
 ### Panel Headers
 11px uppercase labels with 0.5px letter-spacing (Finder/Xcode style).
 
+### Native File/Folder Picker
+For desktop-style apps that need file system access, use native OS dialogs via backend API rather than HTML file inputs. This provides a more authentic desktop experience.
+
+**Backend (Python + tkinter):**
+```python
+import threading
+
+def _handle_pick_folder(self):
+    result = {"path": None}
+    def _pick():
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        result["path"] = filedialog.askdirectory(title="Select Directory")
+        root.destroy()
+    t = threading.Thread(target=_pick)
+    t.start()
+    t.join(timeout=120)
+    self._json({"path": result["path"]})
+
+def _handle_pick_file(self):
+    result = {"path": None}
+    def _pick():
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        result["path"] = filedialog.askopenfilename(
+            title="Select File",
+            filetypes=[("All files", "*.*")]
+        )
+        root.destroy()
+    t = threading.Thread(target=_pick)
+    t.start()
+    t.join(timeout=120)
+    self._json({"path": result["path"]})
+```
+
+**Frontend (Browse button):**
+```html
+<div class="root-row">
+  <input class="root-in" id="rootIn" placeholder="Path..." spellcheck="false">
+  <button class="browse-btn" onclick="pickFolder()">Browse</button>
+</div>
+```
+
+```css
+.root-row { display: flex; gap: 6px; padding: 0 12px 8px; align-items: center; }
+.root-row input { flex: 1; margin: 0; }
+.browse-btn {
+  padding: 5px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text2);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.browse-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+```
+
+```javascript
+async function pickFolder() {
+  const data = await fetch('/api/pick-folder').then(r => r.json());
+  if (data.path) {
+    document.getElementById('rootIn').value = data.path;
+    // Trigger tree reload or other action
+  }
+}
+```
+
+**Key points:**
+- Use `threading.Thread` to avoid blocking the HTTP server while dialog is open
+- Set `root.attributes("-topmost", True)` so dialog appears above browser
+- Always call `root.destroy()` after dialog closes
+- Show loading spinner on button while dialog is open
+- Supports both folder selection (`askdirectory`) and file selection (`askopenfilename`)
+
 ## Design Tokens Reference
 
 Load `references/design-tokens.md` for:
@@ -131,7 +219,7 @@ body { transition: background 0.3s, color 0.3s; }
 4. **Test both themes** during development
 5. **Maintain 44px title bar** and **26px status bar** heights
 6. **Apply retina font smoothing** for native text rendering
-7. **Use system font stack** starting with Inter
+7. **Use Consolas as primary font** with fallback `'Courier New', monospace`
 8. **Keep shadows subtle** with low-opacity rgba values
 
 ## Example Layout

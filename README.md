@@ -12,7 +12,7 @@
 ### 设计 Token
 - 完整的颜色系统（背景、边框、文字、强调色、状态色）
 - 统一的圆角规范（6px / 8px / 12px）
-- 排版系统（Inter + Noto Sans SC + JetBrains Mono）
+- 排版系统（Consolas + Courier New）
 - 阴影和动效规范
 
 ### macOS 原生组件
@@ -138,7 +138,7 @@ AI 会自动应用：
 **深色模式**
 - 柔和的紫色调背景（Catppuccin Mocha）
 - 蓝色强调色按钮（#89b4fa）
-- 代码编辑器使用 JetBrains Mono
+- 代码编辑器使用 Consolas
 - 预览区白色卡片 + 阴影
 
 ![浅色主题 - Mermaid 编辑器](static/images/case​2.png)
@@ -160,8 +160,7 @@ AI 会自动应用：
 
 ### 字体栈
 ```css
-font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 
-             'Segoe UI', Roboto, sans-serif;
+font-family: Consolas, 'Courier New', monospace;
 ```
 
 ### 字体平滑

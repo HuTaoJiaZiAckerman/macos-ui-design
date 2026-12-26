@@ -93,7 +93,7 @@
 ### Font Stack
 
 ```css
-font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+font-family: Consolas, 'Courier New', monospace;
 ```
 
 ### Font Smoothing (macOS Retina)
@@ -116,7 +116,7 @@ font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe 
 ### Monospace Font
 
 ```css
-font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+font-family: Consolas, 'Courier New', monospace;
 ```
 
 ## Component Patterns
